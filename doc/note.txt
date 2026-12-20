@@ -1,0 +1,4 @@
+* creare file AGENTS.m
+	- regole di commit, merge e push con la sequenza corretta dei progetti
+
+
