@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/GSL" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/PROJ" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/TheWorld_GDN_Viewer" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/TheWorld_MapManager" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/TheWorld_MapManager/plog" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/TheWorld_MapManager_UnitTest" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/TheWorld_Utils" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/TheWorld_Utils_UnitTest" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/TheWorld_Viewer" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/eigen" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/jsoncpp" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/plog" vcs="Git" />
+  </component>
+</project>

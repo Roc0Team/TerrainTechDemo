@@ -6,8 +6,12 @@ endif()
 
 project(TerrainTechDemo LANGUAGES C CXX)
 
-if(NOT WIN32 OR NOT MSVC)
-	message(FATAL_ERROR "TerrainTechDemo CMake build requires Windows and MSVC.")
+if(NOT WIN32 AND NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
+	message(FATAL_ERROR "TerrainTechDemo CMake build supports Windows and Linux.")
+endif()
+
+if(WIN32 AND NOT MSVC)
+	message(FATAL_ERROR "TerrainTechDemo CMake build requires MSVC on Windows.")
 endif()
 
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
@@ -26,15 +30,21 @@ else()
 	endif()
 endif()
 
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+if(NOT WIN32)
+	find_package(Threads REQUIRED)
+endif()
+
 set(THEWORLD_EXTERNAL_ROOT "${PROJECT_SOURCE_DIR}/.." CACHE PATH
 	"Directory containing GSL, Eigen, jsoncpp, and sibling TheWorld projects")
 set(THEWORLD_VIEWER_SOURCE_DIR "${THEWORLD_EXTERNAL_ROOT}/TheWorld_GDN_Viewer/TheWorld_GDN_Viewer")
 set(THEWORLD_LIB_DIR "${PROJECT_SOURCE_DIR}/x64" CACHE PATH
-	"Directory for the solution's generated libraries and DLLs")
+	"Directory for the solution's generated libraries and shared objects")
 set(THEWORLD_GODOT_CPP_DIR "${PROJECT_SOURCE_DIR}/../../godot-cpp" CACHE PATH
 	"Path to the godot-cpp checkout")
 set(THEWORLD_GODOT_CPP_LIB_DIR "${THEWORLD_GODOT_CPP_DIR}/bin" CACHE PATH
-	"Directory containing the prebuilt godot-cpp import libraries")
+	"Directory containing the prebuilt godot-cpp libraries")
 
 get_filename_component(_legacy_godot_cpp_dir "${THEWORLD_EXTERNAL_ROOT}/godot-cpp" ABSOLUTE)
 get_filename_component(_configured_godot_cpp_dir "${THEWORLD_GODOT_CPP_DIR}" ABSOLUTE)
@@ -53,12 +63,25 @@ if(_configured_godot_cpp_lib_dir STREQUAL "${_legacy_godot_cpp_dir}/bin"
 		AND IS_DIRECTORY "${THEWORLD_GODOT_CPP_DIR}/bin")
 	message(STATUS "Updating legacy THEWORLD_GODOT_CPP_LIB_DIR to ${THEWORLD_GODOT_CPP_DIR}/bin")
 	set(THEWORLD_GODOT_CPP_LIB_DIR "${THEWORLD_GODOT_CPP_DIR}/bin" CACHE PATH
-		"Directory containing the prebuilt godot-cpp import libraries" FORCE)
+		"Directory containing the prebuilt godot-cpp libraries" FORCE)
 endif()
 
-option(THEWORLD_DEPLOY_NATIVE "Copy the built DLLs to the Godot addon after linking" ON)
+option(THEWORLD_DEPLOY_NATIVE "Copy the built libraries to the Godot addon after linking" ON)
 set(THEWORLD_NATIVE_DIR "${THEWORLD_EXTERNAL_ROOT}/TheWorld_Viewer/TheWorld/addons/twviewer/native" CACHE PATH
-	"Destination directory for the Godot addon DLLs")
+	"Destination directory for the Godot addon native libraries")
+
+if(WIN32)
+	set(_default_godot_debug_lib "${THEWORLD_GODOT_CPP_LIB_DIR}/libgodot-cpp.windows.editor.x86_64.lib")
+	set(_default_godot_release_lib "${THEWORLD_GODOT_CPP_LIB_DIR}/libgodot-cpp.windows.template_release.x86_64.lib")
+else()
+	set(_default_godot_debug_lib "${THEWORLD_GODOT_CPP_LIB_DIR}/libgodot-cpp.linux.template_debug.x86_64.a")
+	set(_default_godot_release_lib "${THEWORLD_GODOT_CPP_LIB_DIR}/libgodot-cpp.linux.template_release.x86_64.a")
+endif()
+
+set(THEWORLD_GODOT_CPP_DEBUG_LIB "${_default_godot_debug_lib}" CACHE FILEPATH
+	"Prebuilt godot-cpp library for Debug builds")
+set(THEWORLD_GODOT_CPP_RELEASE_LIB "${_default_godot_release_lib}" CACHE FILEPATH
+	"Prebuilt godot-cpp library for Release builds")
 
 set(_theworld_include_dirs
 	"${THEWORLD_GODOT_CPP_DIR}/include"
@@ -80,16 +103,11 @@ foreach(_include_dir IN LISTS _theworld_include_dirs)
 	endif()
 endforeach()
 
-set(_theworld_required_libraries
-	"${THEWORLD_GODOT_CPP_LIB_DIR}/libgodot-cpp.windows.editor.x86_64.lib"
-	"${THEWORLD_GODOT_CPP_LIB_DIR}/libgodot-cpp.windows.template_release.x86_64.lib"
-)
-
-foreach(_library IN LISTS _theworld_required_libraries)
+foreach(_library IN ITEMS "${THEWORLD_GODOT_CPP_DEBUG_LIB}" "${THEWORLD_GODOT_CPP_RELEASE_LIB}")
 	if(NOT EXISTS "${_library}")
 		message(FATAL_ERROR
 			"Required prebuilt godot-cpp library not found: ${_library}\n"
-			"Set THEWORLD_GODOT_CPP_LIB_DIR to the directory containing the godot-cpp import libraries.")
+			"Set THEWORLD_GODOT_CPP_DEBUG_LIB and THEWORLD_GODOT_CPP_RELEASE_LIB to the correct libraries.")
 	endif()
 endforeach()
 
@@ -127,10 +145,6 @@ target_include_directories(TheWorld_GDN_Viewer PRIVATE ${_theworld_include_dirs}
 target_compile_features(TheWorld_GDN_Viewer PRIVATE cxx_std_20)
 target_compile_definitions(TheWorld_GDN_Viewer PRIVATE
 	THEWORLDGDNVIEWER_EXPORTS
-	_WINDOWS
-	_USRDLL
-	UNICODE
-	_UNICODE
 	_THEWORLD_CLIENT
 	TYPED_METHOD_BIND
 	"$<$<CONFIG:Debug>:_DEBUG>"
@@ -138,31 +152,57 @@ target_compile_definitions(TheWorld_GDN_Viewer PRIVATE
 )
 
 target_link_libraries(TheWorld_GDN_Viewer PRIVATE
-	Rpcrt4
 	TheWorld_MapManager
 	TheWorld_Utils
 	lib_json
-	"$<$<CONFIG:Debug>:${THEWORLD_GODOT_CPP_LIB_DIR}/libgodot-cpp.windows.editor.x86_64.lib>"
-	"$<$<CONFIG:Release>:${THEWORLD_GODOT_CPP_LIB_DIR}/libgodot-cpp.windows.template_release.x86_64.lib>"
+	"$<$<CONFIG:Debug>:${THEWORLD_GODOT_CPP_DEBUG_LIB}>"
+	"$<$<CONFIG:Release>:${THEWORLD_GODOT_CPP_RELEASE_LIB}>"
 )
 
-target_compile_options(TheWorld_GDN_Viewer PRIVATE
-	/W3
-	/sdl
-	/permissive-
-	/Zc:__cplusplus
-)
-target_link_options(TheWorld_GDN_Viewer PRIVATE /DEBUG)
+if(WIN32)
+	target_compile_definitions(TheWorld_GDN_Viewer PRIVATE
+		_WINDOWS
+		_USRDLL
+		UNICODE
+		_UNICODE
+	)
+	target_link_libraries(TheWorld_GDN_Viewer PRIVATE Rpcrt4)
+else()
+	target_link_libraries(TheWorld_GDN_Viewer PRIVATE Threads::Threads ${CMAKE_DL_LIBS})
+endif()
+
+if(MSVC)
+	target_compile_options(TheWorld_GDN_Viewer PRIVATE
+		/W3
+		/sdl
+		/permissive-
+		/Zc:__cplusplus
+	)
+	target_link_options(TheWorld_GDN_Viewer PRIVATE /DEBUG)
+else()
+	target_compile_options(TheWorld_GDN_Viewer PRIVATE -Wno-unknown-pragmas)
+endif()
 
 set_target_properties(TheWorld_GDN_Viewer PROPERTIES
 	CXX_EXTENSIONS OFF
-	MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL"
 	PREFIX ""
-	OUTPUT_NAME_DEBUG "TheWorld_GDN_Viewer_d"
-	OUTPUT_NAME_RELEASE "TheWorld_GDN_Viewer"
+	OUTPUT_NAME "TheWorld_GDN_Viewer"
+	DEBUG_POSTFIX "_d"
 	RUNTIME_OUTPUT_DIRECTORY "${THEWORLD_LIB_DIR}/$<0:>"
+	LIBRARY_OUTPUT_DIRECTORY "${THEWORLD_LIB_DIR}/$<0:>"
 	ARCHIVE_OUTPUT_DIRECTORY "${THEWORLD_LIB_DIR}/$<0:>"
 )
+if(MSVC)
+	set_target_properties(TheWorld_GDN_Viewer PROPERTIES
+		MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL"
+	)
+endif()
+if(UNIX AND NOT APPLE)
+	set_target_properties(TheWorld_GDN_Viewer PROPERTIES
+		BUILD_RPATH "$ORIGIN"
+		INSTALL_RPATH "$ORIGIN"
+	)
+endif()
 
 if(THEWORLD_DEPLOY_NATIVE)
 	if(NOT IS_DIRECTORY "${THEWORLD_NATIVE_DIR}")
@@ -174,7 +214,7 @@ if(THEWORLD_DEPLOY_NATIVE)
 			"$<TARGET_FILE:TheWorld_MapManager>"
 			"$<TARGET_FILE:TheWorld_Utils>"
 			"${THEWORLD_NATIVE_DIR}"
-		COMMENT "Copying ${CMAKE_PROJECT_NAME} DLLs to the Godot addon"
+		COMMENT "Copying ${CMAKE_PROJECT_NAME} native libraries to the Godot addon"
 		VERBATIM
 	)
 endif()

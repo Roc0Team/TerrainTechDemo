@@ -23,6 +23,11 @@ target_compile_features(jsoncpp_static PRIVATE cxx_std_20)
 set_target_properties(jsoncpp_static PROPERTIES
 	OUTPUT_NAME "lib_json"
 	DEBUG_POSTFIX "_d"
-	MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL"
+	POSITION_INDEPENDENT_CODE ON
 	ARCHIVE_OUTPUT_DIRECTORY "${THEWORLD_LIB_DIR}/$<0:>"
 )
+if(MSVC)
+	set_target_properties(jsoncpp_static PROPERTIES
+		MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL"
+	)
+endif()
