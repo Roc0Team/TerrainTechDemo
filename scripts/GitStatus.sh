@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-# Switch the main repository and all submodules to the wbranch branch,
-# creating it first when it does not exist.
+# Show git status for the main repository and all TheWorld submodules.
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-cd "$script_dir" || exit 1
+project_root="$(cd -- "${script_dir}/.." && pwd)"
+cd "$project_root" || exit 1
 
 projects=(
 	"TerrainTechDemo"
@@ -18,17 +18,21 @@ projects=(
 )
 
 for project in "${projects[@]}"; do
-	echo "$project"
+	echo
+	echo "[$project]"
+	echo
 	if [[ "$project" == "TerrainTechDemo" ]]; then
-		(cd "$script_dir" && { git switch -c wbranch 2>/dev/null || git switch wbranch; } && git branch -a)
+		(cd "$project_root" && git status)
 	else
-		project_dir="${script_dir}/${project}"
+		project_dir="${project_root}/${project}"
 		if [[ -e "${project_dir}/.git" ]]; then
-			(cd "$project_dir" && { git switch -c wbranch 2>/dev/null || git switch wbranch; } && git branch -a)
+			(cd "$project_dir" && git status)
 		else
 			echo "Not a git repository: ${project_dir}" >&2
 		fi
 	fi
 done
+
+cd "$project_root" || exit 1
 
 read -rsp $'Premi un tasto per continuare...\n' -n 1

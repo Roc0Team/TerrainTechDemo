@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-# Create a tag in the main repository and all submodules.
-# Usage: ./Tag.sh [tag-name] (default: before-porting-to-linux)
+# Show the latest tag for the main repository and all submodules.
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-cd "$script_dir" || exit 1
-
-TAG="${1:-before-porting-to-linux}"
+project_root="$(cd -- "${script_dir}/.." && pwd)"
+cd "$project_root" || exit 1
 
 projects=(
 	"TerrainTechDemo"
@@ -22,11 +20,11 @@ projects=(
 for project in "${projects[@]}"; do
 	echo "$project"
 	if [[ "$project" == "TerrainTechDemo" ]]; then
-		(cd "$script_dir" && git tag "$TAG")
+		(cd "$project_root" && git describe --tags)
 	else
-		project_dir="${script_dir}/${project}"
+		project_dir="${project_root}/${project}"
 		if [[ -e "${project_dir}/.git" ]]; then
-			(cd "$project_dir" && git tag "$TAG")
+			(cd "$project_dir" && git describe --tags)
 		else
 			echo "Not a git repository: ${project_dir}" >&2
 		fi

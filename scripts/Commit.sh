@@ -5,7 +5,8 @@ set -uo pipefail
 # Usage: ./Commit.sh [message] [Push]
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-cd "$script_dir" || exit 1
+project_root="$(cd -- "${script_dir}/.." && pwd)"
+cd "$project_root" || exit 1
 
 msg="${1:-msg not set}"
 push="N"
@@ -91,15 +92,15 @@ for project in "${projects[@]}"; do
 	echo "[$project]"
 	echo
 	if [[ "$project" == "TerrainTechDemo" ]]; then
-		project_dir="$script_dir"
+		project_dir="$project_root"
 	else
-		project_dir="${script_dir}/${project}"
+		project_dir="${project_root}/${project}"
 	fi
 	commit_and_push "$project_dir"
 	echo "*************************"
 	echo
 done
 
-cd "$script_dir" || exit 1
+cd "$project_root" || exit 1
 
 read -rsp $'Premi un tasto per continuare...\n' -n 1

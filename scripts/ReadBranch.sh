@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-# Show the latest tag for the main repository and all submodules.
+# Show branches for the main repository and all TheWorld submodules.
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-cd "$script_dir" || exit 1
+project_root="$(cd -- "${script_dir}/.." && pwd)"
+cd "$project_root" || exit 1
 
 projects=(
 	"TerrainTechDemo"
@@ -19,11 +20,11 @@ projects=(
 for project in "${projects[@]}"; do
 	echo "$project"
 	if [[ "$project" == "TerrainTechDemo" ]]; then
-		(cd "$script_dir" && git describe --tags)
+		(cd "$project_root" && git branch -a)
 	else
-		project_dir="${script_dir}/${project}"
+		project_dir="${project_root}/${project}"
 		if [[ -e "${project_dir}/.git" ]]; then
-			(cd "$project_dir" && git describe --tags)
+			(cd "$project_dir" && git branch -a)
 		else
 			echo "Not a git repository: ${project_dir}" >&2
 		fi

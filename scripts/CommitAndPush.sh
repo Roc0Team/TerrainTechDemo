@@ -5,7 +5,8 @@ set -uo pipefail
 # Usage: ./CommitAndPush.sh [message]
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-cd "$script_dir" || exit 1
+project_root="$(cd -- "${script_dir}/.." && pwd)"
+cd "$project_root" || exit 1
 
 msg="${1:-msg not set}"
 exec "${script_dir}/Commit.sh" "$msg" Push

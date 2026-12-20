@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-# Switch the main repository and all submodules to the main branch.
+# Show the latest commit information for the main repository and all submodules.
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-cd "$script_dir" || exit 1
+project_root="$(cd -- "${script_dir}/.." && pwd)"
+cd "$project_root" || exit 1
 
 projects=(
 	"TerrainTechDemo"
@@ -19,11 +20,11 @@ projects=(
 for project in "${projects[@]}"; do
 	echo "$project"
 	if [[ "$project" == "TerrainTechDemo" ]]; then
-		(cd "$script_dir" && git checkout main && git branch -a)
+		(cd "$project_root" && git log -1 && git -v)
 	else
-		project_dir="${script_dir}/${project}"
+		project_dir="${project_root}/${project}"
 		if [[ -e "${project_dir}/.git" ]]; then
-			(cd "$project_dir" && git checkout main && git branch -a)
+			(cd "$project_dir" && git log -1 && git -v)
 		else
 			echo "Not a git repository: ${project_dir}" >&2
 		fi

@@ -2,48 +2,48 @@ echo to UPDATE
 pause
 
 @echo off
-set curpath=%~dp0
+for %%I in ("%~dp0..") do set "rootpath=%%~fI"
 
 set TAG=wip-2026-09-28
 
 set project=TheWorld_Viewer
 	echo %project%
-	cd /D %curpath%\%project%
+	cd /D "%rootpath%\%project%"
 	git tag -d %TAG%
 
 set project=TerrainTechDemo
 	echo %project%
-	cd /D %curpath%
+	cd /D "%rootpath%"
 	git tag -d %TAG%
 
 set project=TheWorld_Viewer
 	echo %project%
-	cd /D %curpath%\%project%
+	cd /D "%rootpath%\%project%"
 	git tag -d %TAG%
 
 set project=TheWorld_GDN_Viewer
 	echo %project%
-	cd /D %curpath%\%project%
+	cd /D "%rootpath%\%project%"
 	git tag -d %TAG%
 
 set project=TheWorld_MapManager
 	echo %project%
-	cd /D %curpath%\%project%
+	cd /D "%rootpath%\%project%"
 	git tag -d %TAG%
 
 set project=TheWorld_MapManager_UnitTest
 	echo %project%
-	cd /D %curpath%\%project%
+	cd /D "%rootpath%\%project%"
 	git tag -d %TAG%
 
 set project=TheWorld_Utils
 	echo %project%
-	cd /D %curpath%\%project%
+	cd /D "%rootpath%\%project%"
 	git tag -d %TAG%
 
 set project=TheWorld_Utils_UnitTest
 	echo %project%
-	cd /D %curpath%\%project%
+	cd /D "%rootpath%\%project%"
 	git tag -d %TAG%
 
 pause

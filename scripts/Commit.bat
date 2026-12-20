@@ -13,7 +13,7 @@ echo push = [%push%]
 echo *************************
 echo.
 
-set curpath=%~dp0
+for %%I in ("%~dp0..") do set "rootpath=%%~fI"
 
 echo *************************
 set project=TheWorld_Viewer
@@ -21,7 +21,7 @@ set project=TheWorld_Viewer
 	echo [%project%]
 	echo.
 
-	cd /D %curpath%\%project%
+	cd /D "%rootpath%\%project%"
 
 	call :CommitAndPush "%msg%" "%push%"
 echo *************************
@@ -33,7 +33,7 @@ set project=TheWorld_GDN_Viewer
 	echo [%project%]
 	echo.
 
-	cd /D %curpath%\%project%
+	cd /D "%rootpath%\%project%"
 
 	call :CommitAndPush "%msg%" "%push%"
 echo *************************
@@ -45,7 +45,7 @@ set project=TheWorld_MapManager
 	echo [%project%]
 	echo.
 
-	cd /D %curpath%\%project%
+	cd /D "%rootpath%\%project%"
 
 	call :CommitAndPush "%msg%" "%push%"
 echo *************************
@@ -57,7 +57,7 @@ set project=TheWorld_MapManager_UnitTest
 	echo [%project%]
 	echo.
 
-	cd /D %curpath%\%project%
+	cd /D "%rootpath%\%project%"
 
 	call :CommitAndPush "%msg%" "%push%"
 echo *************************
@@ -69,7 +69,7 @@ set project=TheWorld_Utils
 	echo [%project%]
 	echo.
 
-	cd /D %curpath%\%project%
+	cd /D "%rootpath%\%project%"
 
 	call :CommitAndPush "%msg%" "%push%"
 echo *************************
@@ -81,7 +81,7 @@ set project=TheWorld_Utils_UnitTest
 	echo [%project%]
 	echo.
 
-	cd /D %curpath%\%project%
+	cd /D "%rootpath%\%project%"
 
 	call :CommitAndPush "%msg%" "%push%"
 echo *************************
@@ -93,13 +93,13 @@ set project=TerrainTechDemo
 	echo [%project%]
 	echo.
 
-	cd /D %curpath%
+	cd /D "%rootpath%"
 
 	call :CommitAndPush "%msg%" "%push%"
 echo *************************
 echo.
 
-cd /D %curpath%
+cd /D "%rootpath%"
 
 pause
 goto :eof
