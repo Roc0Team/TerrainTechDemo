@@ -21,3 +21,5 @@ if ! git submodule add "$url" "$submodule_path"; then
 fi
 
 git submodule update --init --recursive
+
+read -rsp $'Premi un tasto per continuare...\n' -n 1

@@ -30,3 +30,5 @@ for project in "${projects[@]}"; do
 		fi
 	fi
 done
+
+read -rsp $'Premi un tasto per continuare...\n' -n 1

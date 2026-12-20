@@ -33,3 +33,5 @@ for project in "${projects[@]}"; do
 done
 
 cd "$script_dir" || exit 1
+
+read -rsp $'Premi un tasto per continuare...\n' -n 1
