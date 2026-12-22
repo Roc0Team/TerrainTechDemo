@@ -73,3 +73,17 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 - Tutti i submodule modificati e il root sono stati committati, mergiati in `main` e pushati in precedenza; `TheWorld_Utils_UnitTest` e `TheWorld_Viewer` non avevano modifiche.
 - Verifiche: solo documentazione in questa chiusura; le verifiche di build e test sono quelle già registrate nelle voci precedenti.
 - Commit: modifica di questo log committata e mergiata in `main`; push non eseguito perché non richiesto esplicitamente.
+
+## 2026-12-22 17:01 — Regola operazioni senza progetto su tutti i progetti
+
+- Aggiunta in `AGENTS.md` la regola per cui «committa», «mergia» e «pusha» senza progetto nominato valgono per tutti i progetti applicativi (root `TerrainTechDemo` e submodule `TheWorld_*`) nell'ordine di dipendenza basso→alto, root per ultimo, esclusi i submodule read-only di terze parti.
+- Precisato che l'operazione si applica solo ai repository in cui ha effetto (commit dove ci sono modifiche, merge dove c'è il branch di lavoro da mergiare, push dove ci sono commit non pushati); rimossa la richiesta di conferma per estensione.
+- Verifiche: solo documentazione.
+- Commit: modifiche non committate sul branch `docs/regola-operazioni-tutti-progetti` in `TerrainTechDemo`, in attesa di autorizzazione.
+
+## 2026-12-22 17:04 — Fine sessione: regola operazioni su tutti i progetti
+
+- Verificati `README.md`, `doc/ARCHITETTURA.md`, `doc/STATO.md` e `doc/SETUP.md`: nessun aggiornamento necessario (la modifica è una regola di processo in `AGENTS.md`, non incide su architettura, stato tecnico o setup).
+- Modifiche: nuova regola in `AGENTS.md` per cui «committa», «margia» e «pusha» senza progetto nominato valgono per tutti i progetti applicativi (root e submodule `TheWorld_*`) in ordine di dipendenza, root per ultimo, esclusi i submodule read-only; `doc/SESSION_LOG.md` aggiornato.
+- Verifiche: solo documentazione.
+- Commit: modifiche committate sul branch `docs/regola-operazioni-tutti-progetti` e mergiate in `main`; branch cancellato. Push non eseguito perché non richiesto esplicitamente.
