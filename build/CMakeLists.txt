@@ -177,6 +177,7 @@ if(MSVC)
 		/sdl
 		/permissive-
 		/Zc:__cplusplus
+		/utf-8
 	)
 	target_link_options(TheWorld_GDN_Viewer PRIVATE /DEBUG)
 else()

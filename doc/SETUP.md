@@ -32,6 +32,8 @@ ctest --test-dir .\build\out\cmake -C Debug --output-on-failure
 
 Per la Release usare `--config Release` e `-C Release`. In CLion configurare `build/CMakeLists.txt` come file CMake del progetto e scegliere Debug o Release.
 
+La solution `build/TerrainTechDemo.sln` e i file `.vcxproj` sono allineati a CMake nelle configurazioni (`Debug|x64` e `Release|x64`), opzioni MSVC, definizioni, include/link e sorgenti; tutti i progetti, inclusi `jsoncpp` e `proj`, vengono costruiti nelle configurazioni `x64`.
+
 ## Output, deploy e variabili CMake
 
 Le librerie vengono generate in `build/x64` (o nella directory impostata da `THEWORLD_LIB_DIR`):

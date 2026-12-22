@@ -52,6 +52,6 @@ Directory e repository in sola lettura: `eigen`, `GSL`, `jsoncpp`, `plog`, `PROJ
 
 ## Note architetturali
 
-- Il progetto mantiene due flussi di build per i moduli nativi: CMake (attivo) e i file Visual Studio `.vcxproj`/`.sln` storici; le liste sorgenti vanno mantenute coerenti quando si aggiungono file.
+- Il progetto mantiene due flussi di build per i moduli nativi: CMake e i file Visual Studio `.vcxproj`/`.sln`, allineati su configurazioni `Debug|x64`/`Release|x64`, opzioni MSVC, definizioni, include, librerie e liste sorgenti; ogni modifica va mantenuta coerente in entrambi.
 - `TheWorld_GDN_Viewer` include anche `gdlibrary.cpp` come residuo del vecchio binding Godot 3/GDNative, non usato dal target CMake.
 - Le librerie di terze parti dentro il repository non sono soggette a modifiche: vanno trattate come dipendenze esterne read-only.

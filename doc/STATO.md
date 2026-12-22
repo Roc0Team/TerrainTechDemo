@@ -2,7 +2,7 @@
 
 ## Sintesi
 
-Build multipiattaforma CMake (Windows MSVC e Linux) per il viewer Godot 4 con GDExtension; i tre moduli nativi e i due progetti di test nativi compilano e si integrano nel progetto `TheWorld_Viewer`. La documentazione standard è stata introdotta il 2026-12-22. Non risultano build o test eseguiti in questa sessione.
+Build multipiattaforma CMake (Windows MSVC e Linux) per il viewer Godot 4 con GDExtension; i tre moduli nativi e i due progetti di test nativi si integrano nel progetto `TheWorld_Viewer`. La documentazione standard è stata introdotta il 2026-12-22. La build Linux Debug è stata verificata con successo; i test `TheWorld_Utils_UnitTest` passano (3/3).
 
 ## Avanzamento
 
@@ -12,17 +12,19 @@ Build multipiattaforma CMake (Windows MSVC e Linux) per il viewer Godot 4 con GD
 - Test nativi portabili (`TheWorld_Utils_UnitTest`, `TheWorld_MapManager_UnitTest`) con harness `cmake/PortableTest.h`.
 - Documentazione standard inizializzata: `README.md`, `doc/SETUP.md`, `doc/ARCHITETTURA.md`, `doc/STATO.md`, `doc/SESSION_LOG.md`, `AGENTS.md`.
 - Configurazione dati MapManager basata su `TheWorld_MapManager.json` e backend JSON/SQLite in `TheWorld_MapManager/Data`.
+- Encoding UTF-8 e fine riga LF governati da `.gitattributes` ed `.editorconfig` in tutti i repository applicativi; `.bat`/`.cmd`/`.sln`/`.vcxproj` mantenuti a CRLF; sorgenti del target `TheWorld_GDN_Viewer` compilati con `/utf-8` su MSVC.
+- Solution `build/TerrainTechDemo.sln` e file `.vcxproj` allineati a CMake: solo `Debug|x64`/`Release|x64`, opzioni MSVC `/W3 /sdl /permissive- /Zc:__cplusplus /utf-8`, stessi definition/include/link, test nativi come eseguibili Console e dipendenze dei test corrette.
 
 ## Verifiche aperte
 
-- Nessuna build né esecuzione di test verificata dopo l'ultimo commit; da confermare su Linux e Windows.
+- Build Linux Debug (`TerrainTechDemo`) verificata il 2026-12-22; nessuna build Release Linux né build Windows verificata.
 - I test `TheWorld_MapManager_UnitTest` che modificano il database (`TestMethodAddAndEraseWD1..3`) richiedono un ambiente configurato e disposable e non sono stati eseguiti.
-- Build Windows con Visual Studio 2026/toolset v145 e librerie `godot-cpp` precompilate: procedura documentata ma non verificata in questa sessione.
+- Build Windows con Visual Studio 2026/toolset v145, `/utf-8` e librerie `godot-cpp` precompilate: procedura documentata ma non verificata.
 
 ## Divergenze e debiti tecnici
 
 - `TheWorld_Viewer/README.md` descrive ancora una demo web autonoma (`index.html`), mentre il progetto attivo è il progetto Godot in `TheWorld_Viewer/TheWorld`; il file HTML resta come demo separata.
-- Coesistono CMake e i file Visual Studio `.vcxproj`/`.sln` storici: possibile divergenza tra le liste sorgenti.
+- I file `.vcxproj` e la solution sono allineati a CMake per configurazioni, opzioni, include/link e sorgenti, ma la build Windows tramite Visual Studio non è stata verificata in questa sessione.
 - `TheWorld_GDN_Viewer/TheWorld_GDN_Viewer/gdlibrary.cpp` è un residuo del binding Godot 3/GDNative non compilato dal target CMake.
 - Gli script `scripts/Commit.sh`/`.bat` e `CommitAndPush.*` committano più repository in blocco con `git add *`; non garantiscono file nascosti, cancellazioni e autorizzazioni per singolo repository.
 - `TheWorld_MapManager` include sorgenti di terze parti (SQLite e shapelib) e ha una dipendenza sorgente da `TheWorld_GDN_Viewer` (`Viewer_Utils.cpp`), il che rende la build dei sotto-progetti meno isolata.
