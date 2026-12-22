@@ -34,3 +34,9 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 - Committata la correzione in `TheWorld_GDN_Viewer` (`10b3eb2`) e aggiornato il gitlink/documentazione nel root (`9d36bf8`), incluso l'allineamento `const` di `resetDesideredMinHeight` in `GDN_TheWorld_Edit.h`.
 - Verifiche: build Linux Debug di `TerrainTechDemo` rieseguita con successo dopo le modifiche.
 - Commit e push: eseguiti su `fix/click-pannelli-ui-edit` in entrambi i repository, con push del submodule prima del root.
+
+## 2026-12-22 16:14 — Regole di build e qualità del codice in AGENTS.md
+
+- Aggiunta in `AGENTS.md` la sezione `Controlli di build e qualità del codice`: comandi di build dalla root CMake, uso di `clang-tidy` solo su file C/C++ modificati con `compile_commands.json`, `codespell` opzionale con whitelist ed esclusioni, criterio "nessun nuovo warning" rispetto al baseline e regole sui refusi negli identificativi.
+- Verifiche: solo documentazione, nessuna build o test eseguito.
+- Commit: modifica non committata sul branch `docs/regole-build-e-qualita-codice`, in attesa di autorizzazione.

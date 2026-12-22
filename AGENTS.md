@@ -81,6 +81,17 @@ CMake usa `build/CMakeLists.txt` come sorgente, non la root del repository. La d
 - `GODOT_BIN` sovrascrive l'eseguibile Godot usato dagli script (default `../godot/bin/godot.linuxbsd.editor.x86_64` o `...editor.dev.x86_64`).
 - I test nativi usano `cmake/PortableTest.h`; eseguili dopo modifiche a C/C++ che riguardano logica coperta. `TheWorld_MapManager_UnitTest` contiene `TestMethodAddAndEraseWD1..3`, che richiedono un database configurato e **disposable**: non lanciarli su dati reali.
 
+## Controlli di build e qualità del codice
+
+- **Build:** configurare da `build/CMakeLists.txt` in una directory separata, ad esempio `build/out/cmake-linux`, e compilare il target interessato:
+  - `cmake -S build -B build/out/cmake-linux -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON`
+  - `cmake --build build/out/cmake-linux --target TerrainTechDemo --parallel`
+  Su Windows usare la configurazione `Debug|x64` o `Release|x64` e, se serve `clang-tidy`, generare `compile_commands.json` dalla configurazione CMake corrispondente.
+- **Clang-Tidy:** eseguirlo solo quando disponibile e per modifiche a sorgenti C/C++, limitato ai file modificati del repository/submodule interessato e usando `compile_commands.json` della configurazione corrente. Non eseguirlo su `../godot`, `../godot-cpp`, `eigen`, `GSL`, `jsoncpp`, `plog`, `PROJ`, file generati o directory di build.
+- **Codespell (opzionale):** limitarlo ai file di testo modificati e tracciati; escludere build, asset, file binari e submodule di terze parti. Usare una whitelist per termini italiani e identificativi legacy; non è richiesto per attività di sola documentazione.
+- **Criterio di accettazione:** zero errori di compilazione e nessun nuovo warning nei file toccati rispetto al baseline; non inseguire warning preesistenti in file non modificati.
+- **Refusi:** non rinominare identificativi esistenti come pulizia occasionale; farlo solo in un intervento dedicato verificando API, binding, script, dati e test. Non cambiare parole italiane in commenti, documentazione o stringhe UI salvo errori ortografici reali; i commenti nel codice restano in inglese.
+
 ## Convenzioni e vincoli tecnici
 
 - **C++:** C++20 con estensioni disabilitate (`CXX_EXTENSIONS OFF`), C11 per i sorgenti C; Windows MSVC `/W3 /sdl /permissive- /Zc:__cplusplus /utf-8`; Linux `-Wno-unknown-pragmas`.
