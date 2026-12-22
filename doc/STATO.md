@@ -13,12 +13,15 @@ Build multipiattaforma CMake (Windows MSVC e Linux) per il viewer Godot 4 con GD
 - Documentazione standard inizializzata: `README.md`, `doc/SETUP.md`, `doc/ARCHITETTURA.md`, `doc/STATO.md`, `doc/SESSION_LOG.md`, `AGENTS.md`.
 - Configurazione dati MapManager basata su `TheWorld_MapManager.json` e backend JSON/SQLite in `TheWorld_MapManager/Data`.
 - UI di edit (`GDN_TheWorld_Edit`): i pulsanti di espansione delle sezioni (Terrain Info, Server Info, Terrain Generation, Terrain Blending, Quadrant Texture Edit) usano il nome classe runtime Godot per il dispatch dei segnali, senza dipendere da `typeid` (compatibile GCC/Clang e MSVC).
+- Portabilità Clang/clang-tidy (Fase 1): corretti in `TheWorld_Utils`, `TheWorld_MapManager` e `TheWorld_GDN_Viewer` i 314 usi di `enum class` come elaborated type specifier (sostituiti con `enum` negli usi, definizioni invariate) e la forward declaration qualificata di `TheWorld_MapManager::MapManager` in `GDN_TheWorld_Globals.h`; clang-tidy non emette più errori di parsing su questi moduli.
+- Clang-tidy diagnostico (Fase 2): eliminati tutti i warning nei moduli nativi (override mancanti, dangling-else, switch con enum non gestiti, `abs` su float, dangling temporaneo, concatenazione stringa+int in `GDN_TheWorld_Globals.cpp`, `#include`/`#pragma` sulla stessa riga in `Tools.cpp`, `memcpy` su `TerrainEdit` reso trivially copyable). Audit diagnostico sui moduli nativi: 0 errori e 0 warning.
+- Clang-analyzer (Fase 3): corrette perdite di memoria in `NamedDataBuffer`, auto-assegnazione/`memcpy` a dimensione zero in `MemoryBuffer`/`NamedDataBuffer`, divisioni per zero potenziali, chiamate virtuali in costruttori/distruttori, enum fuori range (`WDType`/`WDFunctionType` con `notSet`, formato immagine sentinella come intero), guardie null in `Tools.cpp`/`QuadTree.cpp`, contatori float nei loop. Restano 248 `DeadStores` (locali/ritorni ignorati, triage non bloccante), 8 falsi positivi `uninitialized.Assign` in `std::variant`, 3 suggerimenti di padding e 1 `ArrayBound` in header esterno `godot-cpp`.
 - Encoding UTF-8 e fine riga LF governati da `.gitattributes` ed `.editorconfig` in tutti i repository applicativi; `.bat`/`.cmd`/`.sln`/`.vcxproj` mantenuti a CRLF; sorgenti del target `TheWorld_GDN_Viewer` compilati con `/utf-8` su MSVC.
 - Solution `build/TerrainTechDemo.sln` e file `.vcxproj` allineati a CMake: solo `Debug|x64`/`Release|x64`, opzioni MSVC `/W3 /sdl /permissive- /Zc:__cplusplus /utf-8`, stessi definition/include/link, test nativi come eseguibili Console e dipendenze dei test corrette.
 
 ## Verifiche aperte
 
-- Build Linux Debug (`TerrainTechDemo`) verificata il 2026-12-22 dopo la correzione dei pulsanti UI di edit; nessuna build Release Linux né build Windows verificata.
+- Build Linux Debug (`TerrainTechDemo`) verificata il 2026-12-22 dopo le correzioni clang-tidy Fase 1/2; nessuna build Release Linux né build Windows verificata.
 - I test `TheWorld_MapManager_UnitTest` che modificano il database (`TestMethodAddAndEraseWD1..3`) richiedono un ambiente configurato e disposable e non sono stati eseguiti.
 - Build Windows con Visual Studio 2026/toolset v145, `/utf-8` e librerie `godot-cpp` precompilate: procedura documentata ma non verificata.
 
@@ -34,5 +37,6 @@ Build multipiattaforma CMake (Windows MSVC e Linux) per il viewer Godot 4 con GD
 ## Punti aperti
 
 - Definire se e come aggiornare `TheWorld_Viewer/README.md` e la documentazione storica dei submodule.
+- Valutare una pulizia separata dei 248 `DeadStores` segnalati da `clang-analyzer` (variabili locali e ritorni ignorati, nessun bug funzionale accertato).
 - Valutare l'eventuale rimozione o archiviazione di `doc/note.txt` e dei file legacy non usati dai target CMake.
 - Confermare la strategia di gestione dei branch e degli script `scripts/Commit.*` alla luce delle regole globali di autorizzazione.

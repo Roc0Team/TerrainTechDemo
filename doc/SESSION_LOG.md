@@ -40,3 +40,29 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 - Aggiunta in `AGENTS.md` la sezione `Controlli di build e qualità del codice`: comandi di build dalla root CMake, uso di `clang-tidy` solo su file C/C++ modificati con `compile_commands.json`, `codespell` opzionale con whitelist ed esclusioni, criterio "nessun nuovo warning" rispetto al baseline e regole sui refusi negli identificativi.
 - Verifiche: solo documentazione, nessuna build o test eseguito.
 - Commit: modifica non committata sul branch `docs/regole-build-e-qualita-codice`, in attesa di autorizzazione.
+
+## 2026-12-22 16:31 — Clang-tidy Fase 1: rimozione bloccanti di parsing
+
+- In `TheWorld_Utils`, `TheWorld_MapManager` e `TheWorld_GDN_Viewer` sostituiti i 314 usi di `enum class` come elaborated type specifier con `enum` (definizioni invariate; 28 file), mantenendo `enum class QuadType;` come dichiarazione opaca in `Chunk.h`.
+- In `GDN_TheWorld_Globals.h` spostata fuori da `namespace godot` la forward declaration di `TheWorld_MapManager::MapManager`.
+- Verifiche: build Linux Debug di `TerrainTechDemo` riuscita; `TheWorld_Utils_UnitTest` 1/1 passato; audit clang-tidy diagnostico sui moduli nativi senza errori di parsing (restano i warning di Fase 2); `TheWorld_MapManager_UnitTest` non eseguito (richiede database disposable).
+- Commit: modifiche non committate sui branch `fix/clang-tidy-bloccanti` in `TheWorld_Utils`, `TheWorld_MapManager`, `TheWorld_GDN_Viewer` e `TerrainTechDemo`, in attesa di autorizzazione.
+
+## 2026-12-22 16:40 — Clang-tidy Fase 2: warning diagnostici
+
+- Eliminati i warning diagnostici clang-tidy nei moduli nativi:
+  - aggiunte `override` alle dichiarazioni in `GDN_TheWorld_Edit.h` e `GDN_TheWorld_Viewer.h`;
+  - aggiunte graffe ai rami `if`/`else` interessati (dangling-else) in `GDN_TheWorld_Camera.cpp`, `GDN_TheWorld_Edit.cpp`, `GDN_TheWorld_MainNode.cpp`, `GDN_TheWorld_Globals.h`, `GDN_TheWorld_Viewer.cpp`, `QuadTree.h`, `MapManager_Utils.h`, `Utils.cpp`;
+  - resi espliciti/default i casi mancanti negli `switch` in `Chunk.cpp`, `QuadTree.cpp`, `GDN_TheWorld_Viewer.cpp`, `TerrainEditValues.cpp`, `Utils.cpp`;
+  - corretto `abs` su float in `Viewer_Utils.h` (`std::abs` + `<cmath>`), rimosso temporaneo dangling in `to_string`, corretta concatenazione stringa+int in `GDN_TheWorld_Globals.cpp`, separato `#include`/`#pragma` in `Tools.cpp`;
+  - rimosso il distruttore vuoto di `TerrainNeighbourQuadrantInfo` per rendere `TerrainEdit` trivially copyable e legittimare il `memcpy` in `TerrainEdit::deserialize`.
+- Verifiche: build Linux Debug di `TerrainTechDemo` riuscita; `TheWorld_Utils_UnitTest` 1/1 passato; audit clang-tidy diagnostico su 44 TU dei moduli nativi con 0 errori e 0 warning; `TheWorld_MapManager_UnitTest` non eseguito (richiede database disposable).
+- Commit: modifiche non committate sui branch `fix/clang-tidy-bloccanti` in `TheWorld_Utils`, `TheWorld_MapManager`, `TheWorld_GDN_Viewer` e `TerrainTechDemo`, in attesa di autorizzazione.
+
+## 2026-12-22 16:53 — Clang-tidy Fase 3: triage clang-analyzer e fix bug
+
+- Fix in `TheWorld_Utils`: `NamedDataBuffer::~NamedDataBuffer` chiama `deinitialize()` (perdita di memoria); guardia di auto-assegnazione e `memcpy` solo se `size > 0` in `MemoryBuffer`/`NamedDataBuffer`; guardia divisione per zero in `LevelCurve::Track::Square::getSquareRowColFromIndex`.
+- Fix in `TheWorld_GDN_Viewer`: guardia divisione per zero in `numChunksPerHeightmapSide`; chiamate virtuali qualificate in costruttori/distruttori (`Chunk`, `DebugTerrainChunk`, `ClientInterface`, `ServerInterface`); guardie null in `Tools.cpp` e `QuadTree.cpp`; formato immagine sentinella gestito come intero in `loadGroundImage`/`loadGroundTexture`; contatori interi nei loop float di `MeshCache.cpp`/`Tools.cpp`.
+- Fix in `TheWorld_MapManager` e `TheWorld_MapManager_UnitTest`: aggiunto `notSet = -1` a `WDType`/`WDFunctionType` e usato al posto dei cast `(WDFunctionType)-1`.
+- Verifiche: build Linux Debug di `TerrainTechDemo` riuscita; `TheWorld_Utils_UnitTest` 1/1 passato; clang-tidy diagnostico 0 errori/0 warning; `clang-analyzer` ridotto ai soli 248 `DeadStores` (triage non bloccante), 8 falsi positivi `std::variant`, 3 padding e 1 `ArrayBound` in header esterno; `TheWorld_MapManager_UnitTest` non eseguito (database disposable).
+- Commit: modifiche non committate sui branch `fix/clang-tidy-bloccanti` in `TheWorld_Utils`, `TheWorld_MapManager`, `TheWorld_MapManager_UnitTest`, `TheWorld_GDN_Viewer` e `TerrainTechDemo`, in attesa di autorizzazione.
