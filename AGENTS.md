@@ -55,7 +55,7 @@ La sequenza corretta è **dal basso verso l'alto** (dipendenze prima, contenitor
 
 Regole operative:
 
-- **Autorizzazioni separate:** «committa» autorizza solo il commit; «pusha» solo il push; «mergia» solo il merge. Sono operazioni distinte anche tra repository diversi: se il comando non nomina i repository coinvolti, chiedi conferma prima di estenderlo.
+- **Autorizzazioni separate e portata su tutti i progetti:** «committa» autorizza solo il commit; «pusha» solo il push; «mergia» solo il merge. Se il comando non nomina alcun progetto, l'operazione si intende estesa a **tutti i progetti applicativi** (root `TerrainTechDemo` e submodule `TheWorld_*`), eseguita nell'ordine di dipendenza basso→alto di questa sezione con il root sempre per ultimo. I submodule read-only di terze parti (`eigen`, `GSL`, `jsoncpp`, `plog`, `PROJ`) restano sempre esclusi. L'operazione va eseguita solo nei repository in cui ha effetto: commit dove ci sono modifiche da committare (sul rispettivo branch di lavoro, mai su `main`), merge dove il branch di lavoro è da mergiare, push dove ci sono commit non ancora pushati.
 - **Commit:** esegui il commit in ogni submodule modificato, poi aggiorna e committa il root. Non committare il root con gitlink che puntano a commit non ancora creati nei submodule.
 - **Push:** pusha i submodule nello stesso ordine di dipendenza (o almeno prima del root) e solo dopo pusha il root, così i gitlink puntano a commit presenti sul remoto.
 - **Merge:** mergea il branch di lavoro in `main` per ogni repository nello stesso ordine, root per ultimo; dopo il merge cancella il branch mergiato secondo la regola globale.
