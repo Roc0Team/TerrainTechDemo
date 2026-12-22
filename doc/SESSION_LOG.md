@@ -66,3 +66,10 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 - Fix in `TheWorld_MapManager` e `TheWorld_MapManager_UnitTest`: aggiunto `notSet = -1` a `WDType`/`WDFunctionType` e usato al posto dei cast `(WDFunctionType)-1`.
 - Verifiche: build Linux Debug di `TerrainTechDemo` riuscita; `TheWorld_Utils_UnitTest` 1/1 passato; clang-tidy diagnostico 0 errori/0 warning; `clang-analyzer` ridotto ai soli 248 `DeadStores` (triage non bloccante), 8 falsi positivi `std::variant`, 3 padding e 1 `ArrayBound` in header esterno; `TheWorld_MapManager_UnitTest` non eseguito (database disposable).
 - Commit: modifiche non committate sui branch `fix/clang-tidy-bloccanti` in `TheWorld_Utils`, `TheWorld_MapManager`, `TheWorld_MapManager_UnitTest`, `TheWorld_GDN_Viewer` e `TerrainTechDemo`, in attesa di autorizzazione.
+
+## 2026-12-22 16:58 — Chiusura sessione
+
+- Verificati `README.md`, `doc/ARCHITETTURA.md`, `doc/SETUP.md` e `doc/STATO.md`: nessun aggiornamento necessario oltre a quanto già riportato; `doc/STATO.md` riflette le correzioni clang-tidy Fase 1/2/3 e i residui di analisi.
+- Tutti i submodule modificati e il root sono stati committati, mergiati in `main` e pushati in precedenza; `TheWorld_Utils_UnitTest` e `TheWorld_Viewer` non avevano modifiche.
+- Verifiche: solo documentazione in questa chiusura; le verifiche di build e test sono quelle già registrate nelle voci precedenti.
+- Commit: modifica di questo log committata e mergiata in `main`; push non eseguito perché non richiesto esplicitamente.
