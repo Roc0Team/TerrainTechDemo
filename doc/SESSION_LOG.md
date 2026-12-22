@@ -28,3 +28,9 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 - Corretto `TheWorld_GDN_Viewer/GDN_TheWorld_Edit.cpp`: rimosso l'uso di `typeid(T).name()` in `createControl` (su GCC/Clang restituisce il nome mangled) e usato `control->get_class()`; allineati i confronti in `voidSignalManager` a `"Button"` per i toggle delle sezioni (Terrain Info, Server Info, Noise/Terrain Generation, Terrain Blending, Quadrant Texture Edit).
 - Verifiche: build Linux Debug di `TerrainTechDemo` riuscita; `TheWorld_Utils_UnitTest` 1/1 (3/3 test interni) passato; test `TheWorld_MapManager_UnitTest` non eseguiti (richiedono database disposable). Verifica manuale del click nell'editor non eseguita.
 - Commit: modifiche non committate sui branch `fix/click-pannelli-ui-edit` in `TheWorld_GDN_Viewer` e `TerrainTechDemo`, in attesa di autorizzazione.
+
+## 2026-12-22 15:59 — Commit e push correzione UI di edit
+
+- Committata la correzione in `TheWorld_GDN_Viewer` (`10b3eb2`) e aggiornato il gitlink/documentazione nel root (`9d36bf8`), incluso l'allineamento `const` di `resetDesideredMinHeight` in `GDN_TheWorld_Edit.h`.
+- Verifiche: build Linux Debug di `TerrainTechDemo` rieseguita con successo dopo le modifiche.
+- Commit e push: eseguiti su `fix/click-pannelli-ui-edit` in entrambi i repository, con push del submodule prima del root.
