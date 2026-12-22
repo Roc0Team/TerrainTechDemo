@@ -55,6 +55,10 @@ Dopo il link CMake copia automaticamente le librerie correnti in `TheWorld_Viewe
 
 Per disabilitare la copia: `-DTHEWORLD_DEPLOY_NATIVE=OFF`.
 
+## Configurazione degli asset
+
+
+
 ## Avvio dell'editor e del gioco
 
 Da `TerrainTechDemo`:
