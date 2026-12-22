@@ -12,12 +12,13 @@ Build multipiattaforma CMake (Windows MSVC e Linux) per il viewer Godot 4 con GD
 - Test nativi portabili (`TheWorld_Utils_UnitTest`, `TheWorld_MapManager_UnitTest`) con harness `cmake/PortableTest.h`.
 - Documentazione standard inizializzata: `README.md`, `doc/SETUP.md`, `doc/ARCHITETTURA.md`, `doc/STATO.md`, `doc/SESSION_LOG.md`, `AGENTS.md`.
 - Configurazione dati MapManager basata su `TheWorld_MapManager.json` e backend JSON/SQLite in `TheWorld_MapManager/Data`.
+- UI di edit (`GDN_TheWorld_Edit`): i pulsanti di espansione delle sezioni (Terrain Info, Server Info, Terrain Generation, Terrain Blending, Quadrant Texture Edit) usano il nome classe runtime Godot per il dispatch dei segnali, senza dipendere da `typeid` (compatibile GCC/Clang e MSVC).
 - Encoding UTF-8 e fine riga LF governati da `.gitattributes` ed `.editorconfig` in tutti i repository applicativi; `.bat`/`.cmd`/`.sln`/`.vcxproj` mantenuti a CRLF; sorgenti del target `TheWorld_GDN_Viewer` compilati con `/utf-8` su MSVC.
 - Solution `build/TerrainTechDemo.sln` e file `.vcxproj` allineati a CMake: solo `Debug|x64`/`Release|x64`, opzioni MSVC `/W3 /sdl /permissive- /Zc:__cplusplus /utf-8`, stessi definition/include/link, test nativi come eseguibili Console e dipendenze dei test corrette.
 
 ## Verifiche aperte
 
-- Build Linux Debug (`TerrainTechDemo`) verificata il 2026-12-22; nessuna build Release Linux né build Windows verificata.
+- Build Linux Debug (`TerrainTechDemo`) verificata il 2026-12-22 dopo la correzione dei pulsanti UI di edit; nessuna build Release Linux né build Windows verificata.
 - I test `TheWorld_MapManager_UnitTest` che modificano il database (`TestMethodAddAndEraseWD1..3`) richiedono un ambiente configurato e disposable e non sono stati eseguiti.
 - Build Windows con Visual Studio 2026/toolset v145, `/utf-8` e librerie `godot-cpp` precompilate: procedura documentata ma non verificata.
 

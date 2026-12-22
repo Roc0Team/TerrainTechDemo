@@ -22,3 +22,9 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 - Riscritta `build/TerrainTechDemo.sln` con sole configurazioni `Debug|x64` e `Release|x64`; tutti i progetti (inclusi `jsoncpp` e `proj`) ora hanno `ActiveCfg` e `Build.0` per entrambe; aggiunte le dipendenze di `TheWorld_MapManager_UnitTest` da `TheWorld_MapManager` e `TheWorld_Utils`.
 - Rimossi `Win32` e `DebugOptimized` da tutti i `.vcxproj`; allineate le opzioni MSVC a `/W3 /sdl /permissive- /Zc:__cplusplus /utf-8` (aggiunto `/utf-8` anche a `Utils`, `MapManager` e UnitTest nei rispettivi `CMakeLists.txt`), definizioni `UNICODE`/`_UNICODE`, runtime library, include e dipendenze; i due UnitTest sono ora eseguibili Console (`Application`) con `PortableTest.h` via `..\cmake`.
 - Verifiche: file XML validi; riconfigurazione e build Linux Debug di `TerrainTechDemo` riuscite; `TheWorld_Utils_UnitTest_d` 3/3 test passati. Build Windows/Visual Studio non eseguita.
+
+## 2026-12-22 15:21 — Fix click pannelli UI di edit su Linux
+
+- Corretto `TheWorld_GDN_Viewer/GDN_TheWorld_Edit.cpp`: rimosso l'uso di `typeid(T).name()` in `createControl` (su GCC/Clang restituisce il nome mangled) e usato `control->get_class()`; allineati i confronti in `voidSignalManager` a `"Button"` per i toggle delle sezioni (Terrain Info, Server Info, Noise/Terrain Generation, Terrain Blending, Quadrant Texture Edit).
+- Verifiche: build Linux Debug di `TerrainTechDemo` riuscita; `TheWorld_Utils_UnitTest` 1/1 (3/3 test interni) passato; test `TheWorld_MapManager_UnitTest` non eseguiti (richiedono database disposable). Verifica manuale del click nell'editor non eseguita.
+- Commit: modifiche non committate sui branch `fix/click-pannelli-ui-edit` in `TheWorld_GDN_Viewer` e `TerrainTechDemo`, in attesa di autorizzazione.
