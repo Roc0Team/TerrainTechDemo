@@ -179,3 +179,14 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 
 - Committate e mergiate in `main` le modifiche sul branch `fix/include-iomanip-get-time` in `TheWorld_Utils` (`9bd730f`, include la modifica preesistente su `fread`) e in `TerrainTechDemo` (root per ultimo), con branch locali cancellati e gitlink del root allineato al commit di merge.
 - Push non eseguito perché non richiesto.
+
+## 2026-12-23 21:05 — Parsing UTC senza `std::get_time`
+
+- Sostituito `std::get_time` in `TheWorld_Utils/Utils.cpp` (`str_time_to_time_point` e `str_time_to_time_t`) con l'helper `parse_utc_tm` basato su `std::istringstream`, rimuovendo `<iomanip>`; l'errore CLion/Clangd `In template: reference to non-static member function must be called` su `operator>>` di `<iomanip>` non è più presente nell'ispezione headless di CLion.
+- Aggiornato `doc/STATO.md`; `doc/ARCHITETTURA.md`, `doc/SETUP.md` e `README.md` invariati. Modifiche non committate sui branch `fix/parse-utc-time-without-get-time` in `TheWorld_Utils` e `TerrainTechDemo`.
+- Verifiche: build Linux Debug di `TerrainTechDemo` riuscita; `ctest -R TheWorld_Utils_UnitTest` 1/1 passato; `git diff --check` pulito.
+
+## 2026-12-23 21:29 — Commit e merge parsing UTC
+
+- Committate e mergiate in `main` le modifiche sul branch `fix/parse-utc-time-without-get-time` in `TheWorld_Utils` (`adc2ce3`) e in `TerrainTechDemo` (root per ultimo), con branch locali cancellati e gitlink del root allineato al commit di merge.
+- Push non eseguito perché non richiesto.
