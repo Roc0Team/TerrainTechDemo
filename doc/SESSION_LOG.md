@@ -164,3 +164,8 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 
 - Committate e mergiate in `main` le modifiche sul branch `refactor/const-clion` in `TheWorld_Utils` (`a74ec5a`), `TheWorld_MapManager` (`9dd6c4d`), `TheWorld_GDN_Viewer` (`9136526`), `TheWorld_Utils_UnitTest` (`99d415b`) e in `TerrainTechDemo` (root per ultimo), con branch locali cancellati e gitlink del root allineati ai commit di merge.
 - Push non eseguito perché non richiesto.
+
+## 2026-12-23 16:03 — Chiusura sessione
+
+- Verificati i file di progetto: `README.md`, `doc/ARCHITETTURA.md`, `doc/SETUP.md` e `doc/STATO.md` risultano coerenti con lo stato corrente; nessuna modifica necessaria oltre all'aggiornamento di `doc/STATO.md` e alla presente voce.
+- Lavoro della sessione (cast/auto/const, `CppMemberFunctionMayBeConst` CLion ed eccezioni per valore) già committato e mergiato in `main` nei cinque repository applicativi e nel root; working tree puliti, branch di lavoro cancellati, push non eseguito.
