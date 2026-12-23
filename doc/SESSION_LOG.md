@@ -87,3 +87,11 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 - Modifiche: nuova regola in `AGENTS.md` per cui «committa», «margia» e «pusha» senza progetto nominato valgono per tutti i progetti applicativi (root e submodule `TheWorld_*`) in ordine di dipendenza, root per ultimo, esclusi i submodule read-only; `doc/SESSION_LOG.md` aggiornato.
 - Verifiche: solo documentazione.
 - Commit: modifiche committate sul branch `docs/regola-operazioni-tutti-progetti` e mergiate in `main`; branch cancellato. Push non eseguito perché non richiesto esplicitamente.
+
+## 2026-12-23 09:48 — Clang-tidy Fase 4: eliminazione DeadStores residui
+
+- Eliminati i 245 `DeadStores` residui in `TheWorld_Utils` (37), `TheWorld_MapManager` (25), `TheWorld_GDN_Viewer` (177), `TheWorld_Utils_UnitTest` (3) e `TheWorld_MapManager_UnitTest` (3), preservando gli effetti collaterali delle chiamate (`createControl`, `connectSignal`, `refreshMapsFromDisk`, `eraseVertices`, `checkBlendNeeded`, `updateCamera`, ecc.) e senza rinominare identificativi; inclusa la modifica pendente su `QuadTree.h` (3 `bool ok =`).
+- Soppressi con `NOLINT(clang-analyzer-core.uninitialized.Assign)` motivato in inglese i 5 falsi positivi residui su `std::variant` (altri 3 associati a dead store rimossi sono scomparsi con essi).
+- Aggiornato `doc/STATO.md`; `doc/ARCHITETTURA.md`, `doc/SETUP.md` e `README.md` invariati.
+- Verifiche: build Linux Debug di `TerrainTechDemo` riuscita; `ctest` con `TheWorld_Utils_UnitTest` 1/1 (3/3 test interni) passato, `TheWorld_MapManager_UnitTest` falliti su `getWD - MapManager Generic Exception` per database non configurato/disposable (atteso); audit clang-tidy (diagnostico + `clang-analyzer-*`) su 44 TU applicativi con 0 errori, 0 `DeadStores` e 0 `uninitialized.Assign`; restano solo 3 `performance.Padding` e 1 `ArrayBound` nell'header esterno `godot-cpp`. Warning GCC preesistente `-Wformat-truncation` in `QuadTree.cpp:3112` non introdotto da questo lavoro.
+- Commit e merge: modifiche committate sui branch `fix/clang-tidy-residui` in `TheWorld_Utils`, `TheWorld_MapManager`, `TheWorld_GDN_Viewer`, `TheWorld_Utils_UnitTest`, `TheWorld_MapManager_UnitTest` e `TerrainTechDemo` e mergiate in `main` nell'ordine di dipendenza (root per ultimo), con branch cancellati; push non eseguito perché non richiesto esplicitamente.
