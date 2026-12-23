@@ -146,3 +146,21 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 
 - Committate e mergiate in `main` le modifiche sul branch `refactor/casting-auto-e-const` in `TheWorld_Utils` (`4f5c88b`), `TheWorld_MapManager` (`4bd1c37`), `TheWorld_GDN_Viewer` (`d016f95`), `TheWorld_Utils_UnitTest` (`670fb00`), `TheWorld_MapManager_UnitTest` (`e4b7631`) e in `TerrainTechDemo` (root per ultimo), con branch locali cancellati e gitlink del root allineati ai commit di merge.
 - Push non eseguito perché non richiesto.
+
+## 2026-12-23 15:50 — CLion `CppMemberFunctionMayBeConst`
+
+- Riprodotte le segnalazioni di CLion con `clion.sh inspect` headless (config/system separati in `/tmp/opencode/clion-cfg` e `/tmp/opencode/clion-sys`, profilo limitato a `CppMemberFunctionMayBeConst`) e resi `const` 298 metodi applicativi (`TheWorld_GDN_Viewer` 259, `TheWorld_MapManager` 23, `TheWorld_Utils` 16), inclusi i casi a cascata; il controllo clang-tidy classico non li rilevava perché scarta i metodi che accedono a membri tramite puntatori.
+- Aggiunti 147 `[[nodiscard]]` (`TheWorld_GDN_Viewer` 121, `TheWorld_MapManager` 16, `TheWorld_Utils` 10) alle dichiarazioni con valore di ritorno; aggiornati 7 test di `TheWorld_Utils_UnitTest` con `Assert::IsTrue` su `NamedDataBuffer::remove`. Esclusi `FastNoiseLite.h` e gli header di terze parti. Modifiche sui branch `refactor/const-clion` in `TheWorld_Utils`, `TheWorld_MapManager`, `TheWorld_GDN_Viewer`, `TheWorld_Utils_UnitTest` e `TerrainTechDemo`.
+- Aggiornato `doc/STATO.md`; `doc/ARCHITETTURA.md`, `doc/SETUP.md` e `README.md` invariati.
+- Verifiche: build Linux Debug di `TerrainTechDemo` riuscita senza nuovi warning (resta il solo warning GCC preesistente `-Wformat-truncation` in `QuadTree.cpp:3103`); `ctest -R TheWorld_Utils_UnitTest` 1/1 (3/3 test interni) passato; `TheWorld_MapManager_UnitTest` non eseguito (database disposable); ispezione CLion `CppMemberFunctionMayBeConst` 0 segnalazioni applicative; audit clang-tidy sui 44 TU applicativi con cast, auto, make-member-const, nullptr, container-size-empty, override, redundant-void-arg, nodiscard, diagnostica e analyzer: 0 segnalazioni applicative, restano solo 3 `performance.Padding` (l'`ArrayBound` è nell'header esterno `godot-cpp`).
+- Commit, merge e push non eseguiti perché non richiesti.
+
+## 2026-12-23 15:56 — Eccezioni lanciate per valore
+
+- Sostituiti i 3 `throw new TheWorld_Utils::Exception(...)` in `TheWorld_Utils/Utils.h` con `throw TheWorld_Utils::Exception(...)`: macro `my_assert` e due overload di `NamedDataBuffer::getVariant`; rimosso il warning clang-tidy sul lancio di puntatori e la perdita di memoria dell'eccezione.
+- Verifiche: build Linux Debug di `TerrainTechDemo` riuscita (solo warning GCC preesistente `-Wformat-truncation` in `QuadTree.cpp:3103`); `ctest -R TheWorld_Utils_UnitTest` 1/1 passato; `git diff --check` pulito. Modifiche non committate sul branch `refactor/const-clion`.
+
+## 2026-12-23 16:02 — Commit e merge const CLion ed eccezioni per valore
+
+- Committate e mergiate in `main` le modifiche sul branch `refactor/const-clion` in `TheWorld_Utils` (`a74ec5a`), `TheWorld_MapManager` (`9dd6c4d`), `TheWorld_GDN_Viewer` (`9136526`), `TheWorld_Utils_UnitTest` (`99d415b`) e in `TerrainTechDemo` (root per ultimo), con branch locali cancellati e gitlink del root allineati ai commit di merge.
+- Push non eseguito perché non richiesto.
