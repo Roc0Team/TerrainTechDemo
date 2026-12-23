@@ -190,3 +190,10 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 
 - Committate e mergiate in `main` le modifiche sul branch `fix/parse-utc-time-without-get-time` in `TheWorld_Utils` (`adc2ce3`) e in `TerrainTechDemo` (root per ultimo), con branch locali cancellati e gitlink del root allineato al commit di merge.
 - Push non eseguito perché non richiesto.
+
+## 2026-12-23 23:54 — Chiusura sessione
+
+- Verificati i file di progetto: `README.md`, `doc/ARCHITETTURA.md`, `doc/SETUP.md` e `doc/STATO.md` coerenti con lo stato corrente; aggiornati `doc/STATO.md` (Fase 11 e verifiche) e la presente voce.
+- Le modifiche pendenti in `TheWorld_Utils` (`Utils.cpp`/`Utils.h`) e `TheWorld_GDN_Viewer` (`QuadTree.h`) sono state spostate sui branch `refactor/pulizia-const-e-operator`, committate e mergiate in `main` (`TheWorld_Utils` `bc216e3`, `TheWorld_GDN_Viewer` `f8309ec`), con branch locali cancellati e gitlink del root aggiornati nel commit di chiusura.
+- Verifiche: build Linux Debug di `TerrainTechDemo` riuscita (0 errori e 0 warning); `ctest -R TheWorld_Utils_UnitTest` 1/1 (3/3 test interni) passato; `git diff --check` pulito su tutti i repository.
+- Push non eseguito perché non richiesto.
