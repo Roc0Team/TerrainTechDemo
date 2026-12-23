@@ -169,3 +169,13 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 
 - Verificati i file di progetto: `README.md`, `doc/ARCHITETTURA.md`, `doc/SETUP.md` e `doc/STATO.md` risultano coerenti con lo stato corrente; nessuna modifica necessaria oltre all'aggiornamento di `doc/STATO.md` e alla presente voce.
 - Lavoro della sessione (cast/auto/const, `CppMemberFunctionMayBeConst` CLion ed eccezioni per valore) già committato e mergiato in `main` nei cinque repository applicativi e nel root; working tree puliti, branch di lavoro cancellati, push non eseguito.
+
+## 2026-12-23 16:12 — Include `<iomanip>` per `std::get_time`
+
+- Aggiunto `#include <iomanip>` in `TheWorld_Utils/Utils.cpp` per dichiarare direttamente `std::get_time`, usato da `str_time_to_time_point` e `str_time_to_time_t`; risolve l'errore Clang/CLion di risoluzione del nome (`reference to non-static member function must be called`). Lasciata invariata la modifica preesistente non committata in `Utils.cpp` su `fread`.
+- Aggiornato `doc/STATO.md`. Verifiche: build Linux Debug di `TerrainTechDemo` riuscita; `git diff --check` pulito. Modifiche non committate sul branch `fix/include-iomanip-get-time` di `TheWorld_Utils` e `TerrainTechDemo`.
+
+## 2026-12-23 16:14 — Commit e merge include `<iomanip>`
+
+- Committate e mergiate in `main` le modifiche sul branch `fix/include-iomanip-get-time` in `TheWorld_Utils` (`9bd730f`, include la modifica preesistente su `fread`) e in `TerrainTechDemo` (root per ultimo), con branch locali cancellati e gitlink del root allineato al commit di merge.
+- Push non eseguito perché non richiesto.
