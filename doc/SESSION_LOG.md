@@ -197,3 +197,9 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 - Le modifiche pendenti in `TheWorld_Utils` (`Utils.cpp`/`Utils.h`) e `TheWorld_GDN_Viewer` (`QuadTree.h`) sono state spostate sui branch `refactor/pulizia-const-e-operator`, committate e mergiate in `main` (`TheWorld_Utils` `bc216e3`, `TheWorld_GDN_Viewer` `f8309ec`), con branch locali cancellati e gitlink del root aggiornati nel commit di chiusura.
 - Verifiche: build Linux Debug di `TerrainTechDemo` riuscita (0 errori e 0 warning); `ctest -R TheWorld_Utils_UnitTest` 1/1 (3/3 test interni) passato; `git diff --check` pulito su tutti i repository.
 - Push non eseguito perché non richiesto.
+
+## 2026-12-26 19:08 — Riduzione duplicazioni in AGENTS.md
+
+- Rimosse da `AGENTS.md` le ripetizioni con il file globale e con le skill globali (`git-and-plan-workflow`, `project-docs-and-session`, `godot-cpp-coding`), la sezione «Cosa NON fare» e le duplicazioni interne (comandi di build, script helper, test MapManager, rinomina target/simboli); mantenuti i vincoli specifici di progetto e i rimandi alle skill.
+- Verifiche: `git diff --check` pulito; nessuna build/test (modifica di sola documentazione); `doc/ARCHITETTURA.md`, `doc/STATO.md`, `doc/SETUP.md` e `README.md` verificati, nessun aggiornamento necessario.
+- Modifiche non committate sul branch `docs/riduzione-duplicazioni-guida` in `TerrainTechDemo`; push non eseguito.
