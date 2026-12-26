@@ -203,3 +203,10 @@ Archivio cronologico append-only delle sessioni e degli sviluppi.
 - Rimosse da `AGENTS.md` le ripetizioni con il file globale e con le skill globali (`git-and-plan-workflow`, `project-docs-and-session`, `godot-cpp-coding`), la sezione «Cosa NON fare» e le duplicazioni interne (comandi di build, script helper, test MapManager, rinomina target/simboli); mantenuti i vincoli specifici di progetto e i rimandi alle skill.
 - Verifiche: `git diff --check` pulito; nessuna build/test (modifica di sola documentazione); `doc/ARCHITETTURA.md`, `doc/STATO.md`, `doc/SETUP.md` e `README.md` verificati, nessun aggiornamento necessario.
 - Modifiche non committate sul branch `docs/riduzione-duplicazioni-guida` in `TerrainTechDemo`; push non eseguito.
+
+## 2026-12-26 19:09 — Chiusura sessione
+
+- Verificati `README.md`, `doc/ARCHITETTURA.md`, `doc/STATO.md` e `doc/SETUP.md`: nessun aggiornamento necessario dopo la deduplica di `AGENTS.md` (`ac1b332`, merge `38b6ff3`); `doc/SETUP.md` rimanda ancora correttamente ad `AGENTS.md` per la sequenza tra submodule e root.
+- La deduplica di `AGENTS.md` era già committata e mergiata in `main` (`ac1b332`, merge `38b6ff3`); la presente voce di `doc/SESSION_LOG.md` è committata sul branch `docs/chiusura-sessione`, mergiata in `main` con branch eliminato.
+- Verifiche: nessuna build/test (modifica di sola documentazione); `git diff --check` pulito.
+- Push eseguito su richiesta esplicita per i repository con commit non ancora pubblicati (`TheWorld_Utils`, `TheWorld_GDN_Viewer` e root `TerrainTechDemo`); la modifica preesistente a `TheWorld_GDN_Viewer/QuadTree.h` non è stata toccata.
